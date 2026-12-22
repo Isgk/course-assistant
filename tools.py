@@ -81,6 +81,27 @@ def get_upcoming_deadlines(days: int) -> list | str:
     else:
         return due_assignments
 
+
+def add_course(name: str, lecturer: str, credits: float |int)-> str:
+    """ Use this function to add a new course to the courses list
+        if it succeeds the function returns string with confirmation
+        if failed the function returns error string
+        Use this when the User wants to add a new course """
+
+
+    courses = get_courses()
+
+    courses.append({"name": name, "lecturer": lecturer, "credits": credits})
+
+    try:
+        with open(COURSES_FILE, "w", encoding="utf-8") as f:
+            json.dump(courses, f, ensure_ascii=False, indent=2)
+    except OSError as e:
+        return f"Could not save the courses file because:{e}"
+
+    return f"The course '{name}' was added to the courses list"
+
+
 if __name__ == "__main__":
     print(get_today())
     print(get_courses())
@@ -91,3 +112,6 @@ if __name__ == "__main__":
     print(get_upcoming_deadlines(14))
     print(get_upcoming_deadlines(30))
     print(get_upcoming_deadlines(-1))
+
+    #Check commented out for not adding again the course
+    #print(add_course("Computer Vision","DR Eyal",2.5))

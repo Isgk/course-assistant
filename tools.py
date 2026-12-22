@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 import json
 
@@ -53,9 +53,41 @@ def get_assignments(course_name: str) -> list | str:
     return f"The course: '{course_name}' is not Found."
 
 
+def get_upcoming_deadlines(days: int) -> list | str:
+    """ Use this function to get assignments for specific time gap
+        from now until user choice of days.
+        get assignments in dictionary  format {"course": str, "title": str,
+        "due": str date in format "YYYY-MM-DD", "weight": int}.
+        Use it when the user asks about his assignments due date in the
+        following days to come."""
+
+    if days < 0:
+        return "Number of days must be greater or equal to 0."
+
+    start_date = date.today()
+    end_date = start_date + timedelta(days=days)
+    due_assignments = []
+
+    with open(ASSIGNMENTS_FILE, "r", encoding="utf-8") as f:
+        assignments = json.load(f)
+
+    for assignment in assignments:
+        assignment_due_date = date.fromisoformat(assignment["due"])
+        if start_date <= assignment_due_date <= end_date:
+            due_assignments.append(assignment)
+
+    if not due_assignments:
+        return f"There are no assignments in the next '{days}' days"
+    else:
+        return due_assignments
+
 if __name__ == "__main__":
     print(get_today())
     print(get_courses())
     print(get_assignments("AI-Driven Programming"))
     print(get_assignments("Data Structures"))
     print(get_assignments("No Such Course"))
+    print(get_upcoming_deadlines(7))
+    print(get_upcoming_deadlines(14))
+    print(get_upcoming_deadlines(30))
+    print(get_upcoming_deadlines(-1))

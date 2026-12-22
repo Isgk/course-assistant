@@ -102,6 +102,36 @@ def add_course(name: str, lecturer: str, credits: float |int)-> str:
     return f"The course '{name}' was added to the courses list"
 
 
+def add_assignment(course_name: str, title: str, due_date:str, weight: int) -> str:
+    """ Use this function to add a new assignment to the assignments list
+        if it succeeds the function returns string with confirmation
+        if failed the function returns error string.
+        The date need to be in format "YYYY-MM-DD".
+        The course_name must exactly match the course name from the courses list.
+        Use this when the User wants to add a new assignment to the assignments list """
+
+    current_date = date.today()
+    try:
+        the_due_date = date.fromisoformat(due_date)
+    except ValueError as e:
+        return f" Wrong date format : {e} , please enter a valid date format YYYY-MM-DD"
+
+    if the_due_date < current_date:
+        return "The assignment due date was passed, the assigment was not added"
+
+    with open(ASSIGNMENTS_FILE, "r", encoding="utf-8") as f:
+        assignments = json.load(f)
+
+    assignments.append({"course": course_name, "title": title,"due": due_date, "weight": weight})
+
+    try:
+        with open(ASSIGNMENTS_FILE, "w", encoding="utf-8") as f:
+            json.dump(assignments, f, ensure_ascii=False, indent=2)
+    except OSError as e:
+        return f"Could not save the assignments file because:{e}"
+    return (f"The assignment '{title}' for course '{course_name}' was added to the assignments list \n"
+            f"its due date until '{due_date}', and has a weight of '{weight}'")
+
 if __name__ == "__main__":
     print(get_today())
     print(get_courses())
@@ -115,3 +145,11 @@ if __name__ == "__main__":
 
     #Check commented out for not adding again the course
     #print(add_course("Computer Vision","DR Eyal",2.5))
+
+
+    #print(add_course("Test Course", "Dr. Test", 2))
+    #print(get_courses())
+    #print(add_assignment("Test Course", "Test Exercise", "2027-01-15", 10))
+    #print(get_assignments("Test Course"))
+    #print(add_assignment("Test Course", "Bad Date", "15.1", 10))
+    #print(add_assignment("Test Course", "Old Date", "2020-01-01", 10))

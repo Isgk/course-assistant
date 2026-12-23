@@ -5,6 +5,7 @@ import json
 BASE_DIR = Path(__file__).parent
 COURSES_FILE = BASE_DIR / "data" / "courses.json"
 ASSIGNMENTS_FILE = BASE_DIR / "data" / "assignments.json"
+NOTES_FILE = BASE_DIR / "data" / "notes.json"
 
 
 def get_today() -> str:
@@ -82,12 +83,11 @@ def get_upcoming_deadlines(days: int) -> list | str:
         return due_assignments
 
 
-def add_course(name: str, lecturer: str, credits: float |int)-> str:
+def add_course(name: str, lecturer: str, credits: float | int) -> str:
     """ Use this function to add a new course to the courses list
         if it succeeds the function returns string with confirmation
         if failed the function returns error string
         Use this when the User wants to add a new course """
-
 
     courses = get_courses()
 
@@ -102,7 +102,7 @@ def add_course(name: str, lecturer: str, credits: float |int)-> str:
     return f"The course '{name}' was added to the courses list"
 
 
-def add_assignment(course_name: str, title: str, due_date:str, weight: int) -> str:
+def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> str:
     """ Use this function to add a new assignment to the assignments list
         if it succeeds the function returns string with confirmation
         if failed the function returns error string.
@@ -122,7 +122,7 @@ def add_assignment(course_name: str, title: str, due_date:str, weight: int) -> s
     with open(ASSIGNMENTS_FILE, "r", encoding="utf-8") as f:
         assignments = json.load(f)
 
-    assignments.append({"course": course_name, "title": title,"due": due_date, "weight": weight})
+    assignments.append({"course": course_name, "title": title, "due": due_date, "weight": weight})
 
     try:
         with open(ASSIGNMENTS_FILE, "w", encoding="utf-8") as f:
@@ -131,6 +131,32 @@ def add_assignment(course_name: str, title: str, due_date:str, weight: int) -> s
         return f"Could not save the assignments file because:{e}"
     return (f"The assignment '{title}' for course '{course_name}' was added to the assignments list \n"
             f"its due date until '{due_date}', and has a weight of '{weight}'")
+
+
+def add_note(course_name: str, note: str) -> str:
+    """ Use this function to add a new note to the notes list in a format:
+        {"course": "Data Structures", "note": "The exam is open book"}.
+        Return a string with confirmation if successful and string with error  if failed.
+        the Course must exist in the course list
+        Use this when the User wants to add a new note to the notes list about specific course.
+        Don't use this when the user want to add an assigment with a du date to the assignments list """
+
+    if NOTES_FILE.exists():
+        with open(NOTES_FILE, "r", encoding="utf-8") as f:
+            notes = json.load(f)
+    else:
+        notes = []
+
+    notes.append({"course": course_name, "note": note})
+
+    try:
+        with open(NOTES_FILE, "w", encoding="utf-8") as f:
+            json.dump(notes, f, ensure_ascii=False, indent=2)
+    except OSError as e:
+        return f"Could not save the notes file because:{e}"
+
+    return f"The note '{note}' was added to the notes list"
+
 
 if __name__ == "__main__":
     print(get_today())
@@ -143,13 +169,14 @@ if __name__ == "__main__":
     print(get_upcoming_deadlines(30))
     print(get_upcoming_deadlines(-1))
 
-    #Check commented out for not adding again the course
-    #print(add_course("Computer Vision","DR Eyal",2.5))
-
-
-    #print(add_course("Test Course", "Dr. Test", 2))
-    #print(get_courses())
-    #print(add_assignment("Test Course", "Test Exercise", "2027-01-15", 10))
-    #print(get_assignments("Test Course"))
-    #print(add_assignment("Test Course", "Bad Date", "15.1", 10))
-    #print(add_assignment("Test Course", "Old Date", "2020-01-01", 10))
+    # Check commented out for not adding again - all is passed
+    # print(add_course("Computer Vision","DR Eyal",2.5))
+    #
+    # print(add_course("Test Course", "Dr. Test", 2))
+    # print(get_courses())
+    # print(add_assignment("Test Course", "Test Exercise", "2027-01-15", 10))
+    # print(get_assignments("Test Course"))
+    # print(add_assignment("Test Course", "Bad Date", "15.1", 10))
+    # print(add_assignment("Test Course", "Old Date", "2020-01-01", 10))
+    # print(add_note("Test Course", "First note"))
+    # print(add_note("Test Course", "Second note"))

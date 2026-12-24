@@ -80,7 +80,7 @@ def run_with_tools(user_message : str)->str:
         for block in response.content:
             if block.type == "tool_use":
                 print(f" -> calling {block.name}({block.input})")
-                result = tools_impls[block.name](**block.input)
+                result = tools_impls[block.name].invoke(block.input)
                 tool_results.append({
                     "type": "tool_result",
                     "tool_use_id": block.id,

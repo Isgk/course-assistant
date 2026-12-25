@@ -5,8 +5,6 @@ from tools import add_course, add_assignment, add_note
 
 SYSTEM_PROMPT = (
     "You are a helpful course assistant. Use the tools to answer. "
-    "Check the course list before adding a course or assignment. "
-    "Do not add an existing course or an assignment for a missing course. "
     "Use the exact course name from the list. Use today's date when a year is missing. "
     "Report tool errors honestly and do not claim an unsuccessful write succeeded."
 )

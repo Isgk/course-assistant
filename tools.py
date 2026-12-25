@@ -97,8 +97,8 @@ def add_course(name: str, lecturer: str, credits: float | int) -> str:
 
     courses = get_courses.invoke({})
 
-    if any(course["name"] == name for course in courses):
-        return f"Error: course '{name}' already exists; no course was added."
+    # if any(course["name"] == name for course in courses):
+    #     return f"Error: course '{name}' already exists; no course was added."
     courses.append({"name": name, "lecturer": lecturer, "credits": credits})
 
     try:
@@ -119,8 +119,8 @@ def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> 
         The course_name must exactly match the course name from the courses list.
         Use this when the User wants to add a new assignment to the assignments list """
 
-    if not any(course["name"] == course_name for course in get_courses.invoke({})):
-        return f"Error: course '{course_name}' does not exist; no assignment was added."
+    # if not any(course["name"] == course_name for course in get_courses.invoke({})):
+    #     return f"Error: course '{course_name}' does not exist; no assignment was added."
     current_date = date.today()
     try:
         the_due_date = date.fromisoformat(due_date)
@@ -152,8 +152,8 @@ def add_note(course_name: str, note: str) -> str:
         the Course must exist in the course list
         Use this when the User wants to add a new note to the notes list about specific course.
         Don't use this when the user want to add an assigment with a du date to the assignments list """
-    if not any(course["name"] == course_name for course in get_courses.invoke({})):
-        return f"Error: course '{course_name}' does not exist; no note was added."
+    # if not any(course["name"] == course_name for course in get_courses.invoke({})):
+    #     return f"Error: course '{course_name}' does not exist; no note was added."
 
     if NOTES_FILE.exists():
         with open(NOTES_FILE, "r", encoding="utf-8") as f:

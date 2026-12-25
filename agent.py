@@ -21,6 +21,7 @@ def build_agent():
         tools=TOOLS,
         system_prompt=SYSTEM_PROMPT,
     )
+
 def run_request(agent, request):
     'Run one request and print the tool calls in order.'
     result = agent.invoke({"messages": [{"role": "user", "content": request}]})
@@ -30,7 +31,7 @@ def run_request(agent, request):
                 print("Tool call:", call["name"], call["args"])
         elif message.type == "tool":
             print("Tool result:", message.content)
-    print("Answer:", result["messages"][-1].content)
+    print("Answer:", result["messages"][-1].text)
     return result
 if __name__ == "__main__":
     agent = build_agent()

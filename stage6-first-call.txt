@@ -1,0 +1,10 @@
+Request (Enter to exit): מה המטלות בקורס AI-Driven Programming?
+Tool call: get_courses {}
+Tool result: [{"name": "AI-Driven Programming", "lecturer": "Keren Kalif", "credits": 3}, {"name": "Data Structures", "lecturer": "Dr. Cohen", "credits": 4}]
+Tool call: get_assignments {'course_name': 'AI-Driven Programming'}
+Tool result: [{"course": "AI-Driven Programming", "title": "MCP Exercise", "due": "2027-01-05", "weight": 15}]
+Answer: בקורס **AI-Driven Programming** (מרצה: Keren Kalif) רשומה מטלה אחת:
+
+| מטלה | תאריך הגשה | משקל |
+|---|---|---|
+| MCP Exercise | 05/01/2027 | 15% |

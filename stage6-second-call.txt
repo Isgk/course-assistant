@@ -1,0 +1,8 @@
+Request (Enter to exit): ומתי צריך להגיש את הראשונה ? 
+Tool call: get_upcoming_deadlines {'days': 365}
+Tool call: get_today {}
+Tool result: [{"course": "AI-Driven Programming", "title": "MCP Exercise", "due": "2027-01-05", "weight": 15}]
+Tool result: 2026-12-26
+Answer: המטלה הקרובה ביותר היא **MCP Exercise** בקורס **AI-Driven Programming**, ויש להגיש אותה עד **5 בינואר 2027**, כלומר בעוד 10 ימים. המשקל שלה הוא 15.
+
+זו המטלה היחידה שמצאתי עם מועד הגשה בשנה הקרובה. הנחתי שב"הראשונה" התכוונת למטלה הקרובה ביותר. אם התכוונת למטלה אחרת, או לראשונה בקורס מסוים, כתוב לי את שם הקורס ואבדוק.

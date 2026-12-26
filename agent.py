@@ -12,10 +12,7 @@ SYSTEM_PROMPT = (
 )
 
 TOOLS = [get_today, get_courses, get_assignments, get_upcoming_deadlines, add_course, add_assignment, add_note]
-# Stage 5 experiments (historical run, commit 3640a41):
-# A (no get_today): get_courses, get_upcoming_deadlines, add_assignment; due=2027-01-15.
-# B: add_assignment renamed to process_data; description: processes data.
-# Calls: get_courses, get_today, process_data; due=2027-01-15. Original tools restored.
+
 
 def build_agent():
     """Create a course assistant using the seven project tools."""

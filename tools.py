@@ -3,13 +3,17 @@ from datetime import date, timedelta
 from pathlib import Path
 import json
 
+from mcp.server import MCPServer #MCP2
+
+mcp = MCPServer("CourseAssistant") # MCP1
+
 BASE_DIR = Path(__file__).parent
 COURSES_FILE = BASE_DIR / "data" / "courses.json"
 ASSIGNMENTS_FILE = BASE_DIR / "data" / "assignments.json"
 NOTES_FILE = BASE_DIR / "data" / "notes.json"
 
 
-@tool
+@mcp.tool()
 def get_today() -> str:
     """ Use this function to get today's date in format YYYY-MM-DD
         Use it when you need to calculate or complete (for example, when the year is missing)
@@ -19,7 +23,7 @@ def get_today() -> str:
     return str_date
 
 
-@tool
+@mcp.tool()
 def get_courses() -> list:
     """ Use this function to get courses in list that contains -
         dictionary in format {"name": str, "lecturer": str , "credits": float}.
@@ -32,7 +36,7 @@ def get_courses() -> list:
         return courses
 
 
-@tool
+@mcp.tool()
 def get_assignments(course_name: str) -> list | str:
     """ Use this function to get assignments for specific course in list that contains -
         dictionary in format {"course": str, "title": str,
@@ -40,7 +44,7 @@ def get_assignments(course_name: str) -> list | str:
         Use it when the user asks about his assignments or/and
         deadline in a specific course or courses. """
 
-    courses = get_courses.invoke({})
+    courses = get_courses()
 
     for course in courses:
         if course["name"] == course_name:
@@ -58,7 +62,7 @@ def get_assignments(course_name: str) -> list | str:
     return f"The course: '{course_name}' is not Found."
 
 
-@tool
+@mcp.tool()
 def get_upcoming_deadlines(days: int) -> list | str:
     """ Use this function to get assignments for specific time gap
         from now until user choice of days.
@@ -88,14 +92,14 @@ def get_upcoming_deadlines(days: int) -> list | str:
         return due_assignments
 
 
-@tool
+@mcp.tool()
 def add_course(name: str, lecturer: str, credits: float | int) -> str:
     """ Use this function to add a new course to the courses list
         if it succeeds the function returns string with confirmation
         if failed the function returns error string
         Use this when the User wants to add a new course """
 
-    courses = get_courses.invoke({})
+    courses = get_courses()
 
     if any(course["name"] == name for course in courses):
         return f"Error: course '{name}' already exists; no course was added."
@@ -110,7 +114,7 @@ def add_course(name: str, lecturer: str, credits: float | int) -> str:
     return f"The course '{name}' was added to the courses list"
 
 
-@tool
+@mcp.tool()
 def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> str:
     """ Use this function to add a new assignment to the assignments list
         if it succeeds the function returns string with confirmation
@@ -119,7 +123,7 @@ def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> 
         The course_name must exactly match the course name from the courses list.
         Use this when the User wants to add a new assignment to the assignments list """
 
-    if not any(course["name"] == course_name for course in get_courses.invoke({})):
+    if not any(course["name"] == course_name for course in get_courses()):
         return f"Error: course '{course_name}' does not exist; no assignment was added."
     current_date = date.today()
     try:
@@ -144,7 +148,7 @@ def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> 
             f"its due date until '{due_date}', and has a weight of '{weight}'")
 
 
-@tool
+@mcp.tool()
 def add_note(course_name: str, note: str) -> str:
     """ Use this function to add a new note to the notes list in a format:
         {"course": "Data Structures", "note": "The exam is open book"}.
@@ -152,7 +156,7 @@ def add_note(course_name: str, note: str) -> str:
         the Course must exist in the course list
         Use this when the User wants to add a new note to the notes list about specific course.
         Don't use this when the user want to add an assigment with a du date to the assignments list """
-    if not any(course["name"] == course_name for course in get_courses.invoke({})):
+    if not any(course["name"] == course_name for course in get_courses()):
         return f"Error: course '{course_name}' does not exist; no note was added."
 
     if NOTES_FILE.exists():
@@ -173,10 +177,13 @@ def add_note(course_name: str, note: str) -> str:
 
 
 if __name__ == "__main__":
-    print(get_today.invoke({}))
-    print(get_courses.invoke({}))
-    print(get_assignments.invoke({"course_name": "AI-Driven Programming"}))
-    print(get_assignments.invoke({"course_name": "Data Structures"}))
-    print(get_assignments.invoke({"course_name": "No Such Course"}))
-    for days in (7, 14, 30, -1):
-        print(get_upcoming_deadlines.invoke({"days": days}))
+
+    mcp.run(transport='streamable-http', host='localhost', port=8001)
+
+    # print(get_today.invoke({}))
+    # print(get_courses.invoke({}))
+    # print(get_assignments.invoke({"course_name": "AI-Driven Programming"}))
+    # print(get_assignments.invoke({"course_name": "Data Structures"}))
+    # print(get_assignments.invoke({"course_name": "No Such Course"}))
+    # for days in (7, 14, 30, -1):
+    #     print(get_upcoming_deadlines.invoke({"days": days}))

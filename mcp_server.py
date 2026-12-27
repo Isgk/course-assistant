@@ -1,11 +1,9 @@
-from langchain_core.tools import tool
+
 from datetime import date, timedelta
 from pathlib import Path
 import json
 
-import asyncio
-from mcp import ClientSession
-from mcp.client.streamable_http import streamable_http_client
+
 
 
 from mcp.server import MCPServer #MCP2
@@ -186,10 +184,3 @@ def add_note(course_name: str, note: str) -> str:
 if __name__ == "__main__":
 
     mcp.run(transport='streamable-http', host='localhost', port=8001)
-    # print(get_today.invoke({}))
-    # print(get_courses.invoke({}))
-    # print(get_assignments.invoke({"course_name": "AI-Driven Programming"}))
-    # print(get_assignments.invoke({"course_name": "Data Structures"}))
-    # print(get_assignments.invoke({"course_name": "No Such Course"}))
-    # for days in (7, 14, 30, -1):
-    #     print(get_upcoming_deadlines.invoke({"days": days}))

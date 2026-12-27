@@ -3,6 +3,11 @@ from datetime import date, timedelta
 from pathlib import Path
 import json
 
+import asyncio
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+
+
 from mcp.server import MCPServer #MCP2
 
 mcp = MCPServer("CourseAssistant") # MCP1
@@ -176,10 +181,11 @@ def add_note(course_name: str, note: str) -> str:
     return f"The note '{note}' was added to the notes list"
 
 
+
+
 if __name__ == "__main__":
 
     mcp.run(transport='streamable-http', host='localhost', port=8001)
-
     # print(get_today.invoke({}))
     # print(get_courses.invoke({}))
     # print(get_assignments.invoke({"course_name": "AI-Driven Programming"}))

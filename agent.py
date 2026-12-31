@@ -21,7 +21,7 @@ async def run_with_mcp(user_message: str):
     async with MCPAdapter("http://localhost:8001/mcp") as adapter:
         tools = await adapter.list_tools()
         agent = create_agent(
-            model="anthropic:claude-sonnet-4-6",
+            model="anthropic:claude-sonnet-5-6",
             tools=tools,
             system_prompt=SYSTEM_PROMPT,
         )
@@ -36,7 +36,7 @@ async def run_with_mcp(user_message: str):
 
 async def main():
     await run_with_mcp("אילו קורסים אני לומד?")
-    await run_with_mcp("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטרן, 2 נק״ז")
+    await run_with_mcp("הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז")
     await run_with_mcp("לקורס אתיקה הוסיפו מטלה 'תרגיל בית 1' לתאריך 15.1, משקל 10")
     await run_with_mcp("הוסיפו את הקורס אתיקה שוב")
     await run_with_mcp("לקורס מערכות הפעלה הוסיפו מטלה 'תרגיל 1' לתאריך 20.1, משקל 5")

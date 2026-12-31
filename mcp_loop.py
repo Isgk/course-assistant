@@ -1,10 +1,9 @@
 import asyncio
-import os #
 from langchain.agents import create_agent
 
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
-from dotenv import load_dotenv, find_dotenv
+from dotenv import load_dotenv
 from anthropic import Anthropic
 
 SYSTEM_PROMPT = (
@@ -16,8 +15,6 @@ SYSTEM_PROMPT = (
 )
 
 
-
-### NEW AGENT WITH MCP ###
 
 load_dotenv()
 
@@ -84,6 +81,5 @@ async def run_with_mcp(user_message: str):
 
 
 if __name__ == "__main__":
-   # asyncio.run(run_with_mcp("אילו קורסים אני לומד?"))
    asyncio.run(run_with_mcp("אילו קורסים אני לומד?"))
    asyncio.run(run_with_mcp("מה המטלות בקורס Data Structures?"))
